@@ -1,0 +1,47 @@
+{% extends "table.html" %}
+{% block content %}
+<table>
+    <thead>
+        <tr>
+            <th>SITE_ID</th>
+            <th>SITE_NAME</th>
+            <th>SURVEY_ID</th>
+            <th>EVENT_DATE</th>
+            <th>SURVEY_SPECIES_ID</th>
+            <th>SPECIES_ID</th>
+            <th>SPECIES_NAME</th>
+            <th>LATIN_NAME</th>
+            <th>SPECIES_RUN_ID</th>
+            <th>RUN_NUMBER</th>
+            <th>LW_MEASURED_ID</th>
+            <th>FISH_LENGTH</th>
+            <th>FISH_WEIGHT</th>
+            <th>AGE_BAND</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in FishLengthDatabase %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}</td>
+            <td>{{ row[8] }}</td>
+            <td>{{ row[9] }}</td>
+            <td>{{ row[10] }}</td>
+            <td>{{ row[11] }}</td>
+            <td>{{ row[12] }}</td>
+            <td>{{ row[13] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="14">No data available</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

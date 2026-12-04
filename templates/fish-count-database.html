@@ -1,0 +1,71 @@
+{% extends "table.html" %}
+{% block content %}
+<table>
+    <thead>
+        <tr>
+            <th>SITE_ID</th>
+            <th>SITE_NAME</th>
+            <th>SURVEY_ID</th>
+            <th>EVENT_DATE</th>
+            <th>EVENT_DATE_YEAR</th>
+            <th>SAMPLE_CODE</th>
+            <th>SURVEY_RANKED_NGR</th>
+            <th>SURVEY_RANKED_EASTING</th>
+            <th>SURVEY_RANKED_NORTHING</th>
+            <th>SURVEY_LENGTH</th>
+            <th>SURVEY_WIDTH</th>
+            <th>SURVEY_AREA</th>
+            <th>SURVEY_METHOD</th>
+            <th>SURVEY_STRATEGY</th>
+            <th>NO_OF_RUNS</th>
+            <th>SURVEY_SPECIES_ID</th>
+            <th>SPECIES_ID</th>
+            <th>SPECIES_NAME</th>
+            <th>LATIN_NAME</th>
+            <th>FISH_COUNT</th>
+            <th>OBSERVED_ABUNDANCE</th>
+            <th>ZERO_CATCH</th>
+            <th>SURVEY_STATUS</th>
+            <th>IS_THIRD_PARTY</th>
+            <th>IS_SPECIES_SELECTIVE</th>
+            <th>SURVEY_INSERT_DATE</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in FishCountDatabase %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}</td>
+            <td>{{ row[8] }}</td>
+            <td>{{ row[9] }}</td>
+            <td>{{ row[10] }}</td>
+            <td>{{ row[11] }}</td>
+            <td>{{ row[12] }}</td>
+            <td>{{ row[13] }}</td>
+            <td>{{ row[14] }}</td>
+            <td>{{ row[15] }}</td>
+            <td>{{ row[16] }}</td>
+            <td>{{ row[17] }}</td>
+            <td>{{ row[18] }}</td>
+            <td>{{ row[19] }}</td>
+            <td>{{ row[20] }}</td>
+            <td>{{ row[21] }}</td>
+            <td>{{ row[22] }}</td>
+            <td>{{ row[23] }}</td>
+            <td>{{ row[24] }}</td>
+            <td>{{ row[25] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="26">No data available</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

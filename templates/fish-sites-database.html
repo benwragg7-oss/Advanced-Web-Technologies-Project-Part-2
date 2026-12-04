@@ -1,0 +1,57 @@
+{% extends "table.html" %}
+{% block content %}
+  <table>
+    <thead>
+        <tr>
+            <th>DATA_OWNER</th>
+            <th>COUNTRY</th>
+            <th>SITE_ID</th>
+            <th>SITE_NAME</th>
+            <th>NEW_AREA_NAME</th>
+            <th>LOCATION_NAME</th>
+            <th>REGION</th>
+            <th>AREA</th>
+            <th>ABC_SITE</th>
+            <th>TOP_TIER_SITE</th>
+            <th>SITE_PARENT_ID</th>
+            <th>SITE_PARENT_NAME</th>
+            <th>GEO_WATERBODY</th>
+            <th>SITE_RANKED_NGR</th>
+            <th>SITE_RANKED_EASTING</th>
+            <th>SITE_RANKED_NORTHING</th>
+            <th>N_SURVEYS</th>
+            <th>FIRST_SURVEY</th>
+            <th>LAST_SURVEY</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in rows %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>{{ row[5] }}</td>
+            <td>{{ row[6] }}</td>
+            <td>{{ row[7] }}</td>
+            <td>{{ row[8] }}</td>
+            <td>{{ row[9] }}</td>
+            <td>{{ row[10] }}</td>
+            <td>{{ row[11] }}</td>
+            <td>{{ row[12] }}</td>
+            <td>{{ row[13] }}</td>
+            <td>{{ row[14] }}</td>
+            <td>{{ row[15] }}</td>
+            <td>{{ row[16] }}</td>
+            <td>{{ row[17] }}</td>
+            <td>{{ row[18] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="19">No data available</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

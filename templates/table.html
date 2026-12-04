@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+
+    <!-- I folloed this video to make my navigation bar responsive: https://www.youtube.com/watch?v=m7YDWNz65iI -->
+    <button id="open-sidebar-button" onclick="openSidebar()">
+    <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#3D9BE8"><path d="M165.13-254.62q-10.68 0-17.9-7.26-7.23-7.26-7.23-18t7.23-17.86q7.22-7.13 17.9-7.13h629.74q10.68 0 17.9 7.26 7.23 7.26 7.23 18t-7.23 17.87q-7.22 7.12-17.9 7.12H165.13Zm0-200.25q-10.68 0-17.9-7.27-7.23-7.26-7.23-17.99 0-10.74 7.23-17.87 7.22-7.13 17.9-7.13h629.74q10.68 0 17.9 7.27 7.23 7.26 7.23 17.99 0 10.74-7.23 17.87-7.22 7.13-17.9 7.13H165.13Zm0-200.26q-10.68 0-17.9-7.26-7.23-7.26-7.23-18t7.23-17.87q7.22-7.12 17.9-7.12h629.74q10.68 0 17.9 7.26 7.23 7.26 7.23 18t-7.23 17.86q-7.22 7.13-17.9 7.13H165.13Z"/></svg>
+    </button>
+
+    <nav id="navbar">
+    <ul>
+      <li>
+        <button id="close-sidebar-button" onclick="closeSidebar()">
+          <svg xmlns="http://www.w3.org/2000/svg" height="40px" viewBox="0 -960 960 960" width="40px" fill="#3D9BE8"><path d="m480-444.62-209.69 209.7q-7.23 7.23-17.5 7.42-10.27.19-17.89-7.42-7.61-7.62-7.61-17.7 0-10.07 7.61-17.69L444.62-480l-209.7-209.69q-7.23-7.23-7.42-17.5-.19-10.27 7.42-17.89 7.62-7.61 17.7-7.61 10.07 0 17.69 7.61L480-515.38l209.69-209.7q7.23-7.23 17.5-7.42 10.27-.19 17.89 7.42 7.61 7.62 7.61 17.7 0 10.07-7.61 17.69L515.38-480l209.7 209.69q7.23 7.23 7.42 17.5.19 10.27-7.42 17.89-7.62 7.61-17.7 7.61-10.07 0-17.69-7.61L480-444.62Z"/></svg>
+        </button>
+      </li>
+      <li class="home-li"><a href="{{ url_for('index') }}"><strong>Northumberland North TraC Fish</strong></a></li>           
+      <li><a href="{{ url_for('index') }}">Home</a></li>
+      <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+      <li><a class ="active-link" href="{{ url_for('table') }}">Table</a></li>
+      <li><a href="{{ url_for('about') }}">About</a></li>
+    </ul>
+</nav>
+
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Survey Database Tables</h1>
+            <p>Select the database tables below to view the raw data gathered by the Environment Agency.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+        <div class="section-selection">
+            <button class="selection-button"><a href="{{ url_for('FishLengthDatabase') }}">Fish Length Database</a></button>
+            <button class="selection-button"><a href="{{ url_for('BulkMeasurementsDatabase') }}">Bulk Measurements Database</a></button>
+            <button class="selection-button"><a href="{{ url_for('FishSitesDatabase') }}">Fish Sites Database</a></button>
+            <button class="selection-button"><a href="{{ url_for('FishCountDatabase') }}">Fish Count Database</a></button>
+        </div>
+        <div class="section-table">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+</section>
+
+
+<footer>
+    <div class="footer-item">
+        <h3>Contact Us</h3>
+        <ul class="list">
+            <li><a href="mailto:Benwragg@email.com"><p>Email: Benwragg@gmail.com</p></a></li>
+            <li><a href="tel:+44 7949 293693"><p>Phone Number: +44 7949 293693</p></a></li>
+            <li><a href="https://maps.app.goo.gl/Zd59ZZM7f5XmNpfP7" target="_blank" rel="noopener noreferrer"><p>Address: 10 Colinton Rd, Edinburgh</p></a></li>
+        </ul>
+    </div>
+    <div class="footer-item">
+        <h3>Quick Links</h3>
+            <ul class="list">
+            <li><a href="{{ url_for('index') }}"><p>Home</p></a></li>
+            <li><a href="{{ url_for('dashboard') }}"><p>Dashboard</p></a></li>
+            <li><a href="{{ url_for('table') }}"><p>Table</p></a></li>
+            <li><a href="{{ url_for('about') }}"><p>About</p></a></li>
+            </ul>
+    </div>
+</footer>
+
+<div class="bottom-bar">
+    <p>&copy; 2026 . All rights reserved to Ben Wragg</p>
+</div>
+
+<!--JavaScript-->
+    <script src="{{ url_for('static', filename='scripts/navbar.js') }}" defer></script>
+</body>
+</html>
